@@ -1,0 +1,36 @@
+<h2>Add New Book</h2>
+<form #bookForm="ngForm" (ngSubmit)="onSubmit()">
+  <mat-form-field appearance="fill">
+    <mat-label>Title</mat-label>
+    <input matInput [(ngModel)]="book.title" name="title" required>
+    <mat-error *ngIf="bookForm.controls['title']?.hasError('required')">Title is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Author</mat-label>
+    <input matInput [(ngModel)]="book.author" name="author" required>
+    <mat-error *ngIf="bookForm.controls['author']?.hasError('required')">Author is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>ISBN</mat-label>
+    <input matInput [(ngModel)]="book.isbn" name="isbn" required>
+    <mat-error *ngIf="bookForm.controls['isbn']?.hasError('required')">ISBN is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Publication Year</mat-label>
+    <input matInput type="number" [(ngModel)]="book.publicationYear" name="publicationYear" required min="0" [max]="currentYear">
+    <mat-error *ngIf="bookForm.controls['publicationYear']?.hasError('required')">Year is required</mat-error>
+    <mat-error *ngIf="bookForm.controls['publicationYear']?.hasError('min') || bookForm.controls['publicationYear']?.hasError('max')">
+      Year must be between 0 and {{currentYear}}
+    </mat-error>
+  </mat-form-field>
+
+  <div class="form-actions">
+    <button mat-raised-button color="primary" type="submit" [disabled]="!bookForm.valid || isLoading">Add Book</button>
+    <button mat-raised-button color="accent" type="button" [routerLink]="['/']">Cancel</button>
+  </div>
+</form>
+
+<mat-spinner *ngIf="isLoading"></mat-spinner>
